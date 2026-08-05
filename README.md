@@ -1,32 +1,84 @@
-# React + TypeScript + Vite
+# PasswordProtect
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A local-first password vault built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+This app stores encrypted secrets in the browser using IndexedDB, supports vault setup and unlock flows, and provides backup export/import for recovery.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Secure local vault with unlock/setup screen
+- Encrypted secrets and secret categories
+- Search, filter, add, edit, and delete vault entries
+- Backup export and import support
+- PWA-ready with service worker registration
+- Uses browser storage; no server or cloud backend required
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- React 19
+- TypeScript 6
+- Vite 8
+- IDB for IndexedDB access
+- `vite-plugin-pwa` for PWA support
+- Oxlint for linting
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Install dependencies:
+
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Run the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+Preview a production build:
+
+```bash
+npm run preview
+```
+
+Start the app in PWA preview mode:
+
+```bash
+npm run pwa
+```
+
+## Project structure
+
+- `src/` — application source code
+- `src/components/` — UI components and vault screens
+- `src/crypto/` — encryption and vault crypto logic
+- `src/db/` — IndexedDB vault persistence
+- `src/hooks/` — custom React hooks
+- `src/security/` — clipboard and security helpers
+- `src/utils/` — formatting and utility helpers
+- `public/` — static public assets
+
+## Notes
+
+- The app is designed for local use only and does not send data to any server.
+- Vault data is stored in the browser. Back up your vault regularly using export/import.
+- `package.json` includes scripts for development, build, preview, lint, and PWA.
+
+## Scripts
+
+- `npm run dev` — start Vite development server
+- `npm run build` — compile TypeScript and build production assets
+- `npm run preview` — preview the production build locally
+- `npm run pwa` — build and preview with PWA host enabled
+- `npm run lint` — run Oxlint
+
+## License
+
+This repository is private and unlicensed by default. Add a license file if you plan to publish it.
